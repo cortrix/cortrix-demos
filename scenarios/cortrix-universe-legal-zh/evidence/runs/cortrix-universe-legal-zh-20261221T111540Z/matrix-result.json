@@ -1,0 +1,1081 @@
+{
+  "schema_version": 1,
+  "run_id": "cortrix-universe-legal-zh-20261221T111540Z",
+  "scenario_id": "cortrix-universe-legal-zh",
+  "scenario_version": "0.1.0",
+  "setup": [
+    {
+      "step_id": "create-statutes",
+      "type": "create_namespace",
+      "namespace": "cu-legal-statutes",
+      "result": "created"
+    },
+    {
+      "step_id": "create-contracts",
+      "type": "create_namespace",
+      "namespace": "cu-legal-contracts",
+      "result": "created"
+    },
+    {
+      "step_id": "upload-law-2007",
+      "type": "upload",
+      "document_id": "law-2007",
+      "namespace": "cu-legal-statutes",
+      "upload_filename": "labor-contract-law-2007.md",
+      "status": "pending",
+      "doc_id": "01MAC510GT35RCAYTN4PNSA94H",
+      "superseded_doc_id": null,
+      "final_status": "ready"
+    },
+    {
+      "step_id": "upload-law-2012",
+      "type": "upload",
+      "document_id": "law-2012",
+      "namespace": "cu-legal-statutes",
+      "upload_filename": "labor-contract-law-2012.md",
+      "status": "pending",
+      "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+      "superseded_doc_id": null,
+      "final_status": "ready"
+    },
+    {
+      "step_id": "upload-template-v1",
+      "type": "upload",
+      "document_id": "template-v1",
+      "namespace": "cu-legal-contracts",
+      "upload_filename": "labor-contract-template.md",
+      "status": "pending",
+      "doc_id": "01MAC533DSQ9K6PBSTFF8WGXE0",
+      "superseded_doc_id": null,
+      "final_status": "ready"
+    },
+    {
+      "step_id": "upload-services-agreement",
+      "type": "upload",
+      "document_id": "services-agreement",
+      "namespace": "cu-legal-contracts",
+      "upload_filename": "legal-services-agreement-2026.md",
+      "status": "pending",
+      "doc_id": "01MAC537VWP4A3TVF55R9Q9K3H",
+      "superseded_doc_id": null,
+      "final_status": "ready"
+    },
+    {
+      "step_id": "upload-review-memo",
+      "type": "upload",
+      "document_id": "review-memo",
+      "namespace": "cu-legal-contracts",
+      "upload_filename": "template-review-memo-20260908.md",
+      "status": "pending",
+      "doc_id": "01MAC53CA9S1KPG4BVN6EQEZMP",
+      "superseded_doc_id": null,
+      "final_status": "ready"
+    },
+    {
+      "step_id": "upload-template-v2",
+      "type": "upload",
+      "document_id": "template-v2",
+      "namespace": "cu-legal-contracts",
+      "upload_filename": "labor-contract-template.md",
+      "status": "updating",
+      "doc_id": "01MAC53GQ0ETGQ0CAK1YPK4J98",
+      "superseded_doc_id": "01MAC533DSQ9K6PBSTFF8WGXE0",
+      "final_status": "ready"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "metadata-tag-filter",
+      "capability": "metadata_filter",
+      "title": "Two versions of one law: a tag filter keeps only the version in force",
+      "status": "passed",
+      "steps": [
+        {
+          "step_id": "query-no-filter",
+          "type": "query",
+          "http_status": 200,
+          "result_count": 5,
+          "results": [
+            {
+              "rank": 1,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.6646371483802795,
+              "rerank_score": 0.9958011507987976,
+              "content_sha256": "acdbcf7fbef0fdf84aeef4096d80c9fc11530ff5713289fbe80e4726fa84a32d",
+              "content_chars": 178,
+              "content_span": [
+                7116,
+                7295
+              ],
+              "anchors_in_content": [
+                "law2012-labor-dispatch-capital"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 2,
+              "document_id": "law-2007",
+              "doc_id": "01MAC510GT35RCAYTN4PNSA94H",
+              "namespace": "cu-legal-statutes",
+              "score": 0.64597088098526,
+              "rerank_score": 0.9677804708480835,
+              "content_sha256": "05d41cbf17c167f61c97a5520e74f6179e01e4a12d2ecf550fbade3b09be36b0",
+              "content_chars": 174,
+              "content_span": [
+                7024,
+                7202
+              ],
+              "anchors_in_content": [
+                "law2007-labor-dispatch-capital"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 3,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.14411047101020813,
+              "rerank_score": 0.20507468283176422,
+              "content_sha256": "16eddd84e4375befa7a449ab28e2d2cb9bf7a6cc52298b60f806081f78859845",
+              "content_chars": 218,
+              "content_span": [
+                7275,
+                7495
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 4,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.11918669193983078,
+              "rerank_score": 0.16794797778129578,
+              "content_sha256": "57636ad97efe53b13ddf80028ce51d71ab65d4e23003fc1a8c43c9efbcccbae0",
+              "content_chars": 147,
+              "content_span": [
+                11179,
+                11327
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 5,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.09801073372364044,
+              "rerank_score": 0.135762557387352,
+              "content_sha256": "4738b65a852241d6bc9d3929fc4875bc056ce47e3f2398f340e8ac66697d3fdb",
+              "content_chars": 222,
+              "content_span": [
+                6910,
+                7137
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            }
+          ]
+        },
+        {
+          "step_id": "query-in-force",
+          "type": "query",
+          "http_status": 200,
+          "result_count": 5,
+          "results": [
+            {
+              "rank": 1,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.6646371483802795,
+              "rerank_score": 0.9958011507987976,
+              "content_sha256": "acdbcf7fbef0fdf84aeef4096d80c9fc11530ff5713289fbe80e4726fa84a32d",
+              "content_chars": 178,
+              "content_span": [
+                7116,
+                7295
+              ],
+              "anchors_in_content": [
+                "law2012-labor-dispatch-capital"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 2,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.14418503642082214,
+              "rerank_score": 0.20507468283176422,
+              "content_sha256": "16eddd84e4375befa7a449ab28e2d2cb9bf7a6cc52298b60f806081f78859845",
+              "content_chars": 218,
+              "content_span": [
+                7275,
+                7495
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 3,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.1193222627043724,
+              "rerank_score": 0.16794797778129578,
+              "content_sha256": "57636ad97efe53b13ddf80028ce51d71ab65d4e23003fc1a8c43c9efbcccbae0",
+              "content_chars": 147,
+              "content_span": [
+                11179,
+                11327
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 4,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.09814641624689102,
+              "rerank_score": 0.135762557387352,
+              "content_sha256": "4738b65a852241d6bc9d3929fc4875bc056ce47e3f2398f340e8ac66697d3fdb",
+              "content_chars": 222,
+              "content_span": [
+                6910,
+                7137
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 5,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.04553736373782158,
+              "rerank_score": 0.05538083240389824,
+              "content_sha256": "45d67549ca63d579d7f3ad40086c78a120c3ecf16fd5d409f6a3d4f3fa216f30",
+              "content_chars": 111,
+              "content_span": [
+                11086,
+                11199
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            }
+          ]
+        }
+      ],
+      "assertions": [
+        {
+          "step": "query-no-filter",
+          "anchor": "law2007-labor-dispatch-capital",
+          "max_rank": 5,
+          "type": "anchor_in_result",
+          "pass": true,
+          "reason": "anchor found at rank 2"
+        },
+        {
+          "step": "query-in-force",
+          "document_ids": [
+            "law-2012"
+          ],
+          "type": "results_only_from_documents",
+          "pass": true,
+          "reason": "all results from allowed documents"
+        },
+        {
+          "step": "query-in-force",
+          "anchor": "law2012-labor-dispatch-capital",
+          "max_rank": 1,
+          "type": "anchor_in_result",
+          "pass": true,
+          "reason": "anchor found at rank 1"
+        }
+      ]
+    },
+    {
+      "case_id": "parent-child-article",
+      "capability": "parent_child_chunking",
+      "title": "A hit on two paragraphs of a long article returns the whole article as parent context",
+      "status": "passed",
+      "steps": [
+        {
+          "step_id": "query-with-parent",
+          "type": "query",
+          "http_status": 200,
+          "result_count": 3,
+          "results": [
+            {
+              "rank": 1,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.6633118391036987,
+              "rerank_score": 0.9937870502471924,
+              "content_sha256": "eccf36697da84375b35c0db8717b1a6d679138f6b192868b59edda5cec6c0dcf",
+              "content_chars": 217,
+              "content_span": [
+                4889,
+                5107
+              ],
+              "anchors_in_content": [
+                "law2012-art41-p2",
+                "law2012-art41-p3"
+              ],
+              "parent_sha256": "e32ee312d89af04714664abb53fe9a93d7a5fcb3fbe235410aabd9ac340fa5c6",
+              "parent_chars": 978,
+              "anchors_in_parent": [
+                "law2012-art41-p1",
+                "law2012-art41-p2",
+                "law2012-art41-p3"
+              ]
+            },
+            {
+              "rank": 2,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.5196989178657532,
+              "rerank_score": 0.7758777737617493,
+              "content_sha256": "e2fe1ba1867ee5af009fea697bcba42e1b937b20bb774cf75a357ae0d620d63d",
+              "content_chars": 201,
+              "content_span": [
+                5087,
+                5290
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": "e32ee312d89af04714664abb53fe9a93d7a5fcb3fbe235410aabd9ac340fa5c6",
+              "parent_chars": 978,
+              "anchors_in_parent": [
+                "law2012-art41-p1",
+                "law2012-art41-p2",
+                "law2012-art41-p3"
+              ]
+            },
+            {
+              "rank": 3,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.05901877582073212,
+              "rerank_score": 0.08266842365264893,
+              "content_sha256": "7e987b0ca195efd0aa30463f01f2b481b6f82c5f01a6f42ac4a5c6328adc4605",
+              "content_chars": 186,
+              "content_span": [
+                4723,
+                4909
+              ],
+              "anchors_in_content": [
+                "law2012-art41-p1"
+              ],
+              "parent_sha256": "e32ee312d89af04714664abb53fe9a93d7a5fcb3fbe235410aabd9ac340fa5c6",
+              "parent_chars": 978,
+              "anchors_in_parent": [
+                "law2012-art41-p1",
+                "law2012-art41-p2",
+                "law2012-art41-p3"
+              ]
+            }
+          ]
+        }
+      ],
+      "assertions": [
+        {
+          "step": "query-with-parent",
+          "anchor": "law2012-art41-p2",
+          "max_rank": 1,
+          "type": "anchor_in_result",
+          "pass": true,
+          "reason": "anchor found at rank 1"
+        },
+        {
+          "step": "query-with-parent",
+          "rank": 1,
+          "anchors": [
+            "law2012-art41-p1",
+            "law2012-art41-p2",
+            "law2012-art41-p3"
+          ],
+          "type": "anchor_in_parent",
+          "pass": true,
+          "reason": "all anchors in parent content"
+        }
+      ]
+    },
+    {
+      "case_id": "rerank-applicable-article",
+      "capability": "rerank",
+      "title": "Many articles mention the probation period; the reranker puts the applicable one first",
+      "status": "passed",
+      "steps": [
+        {
+          "step_id": "query-rerank-off",
+          "type": "query",
+          "http_status": 200,
+          "result_count": 10,
+          "results": [
+            {
+              "rank": 1,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.03306011110544205,
+              "rerank_score": 0.03306011110544205,
+              "content_sha256": "0e66e363c36abf2df22a53e3bbdedc407cbb4ef36ae5d5231c42a65f0d8cf0ad",
+              "content_chars": 172,
+              "content_span": [
+                2385,
+                2560
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 2,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.03306011110544205,
+              "rerank_score": 0.03306011110544205,
+              "content_sha256": "e851341b1c8631cdebb5736e4727d53567da0dd3b279b4621e76172415777b55",
+              "content_chars": 155,
+              "content_span": [
+                3864,
+                4023
+              ],
+              "anchors_in_content": [
+                "law2012-art37-probation-notice"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 3,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.03151364624500275,
+              "rerank_score": 0.03151364624500275,
+              "content_sha256": "e6fb9d3d7a67bb1bf0bd7536bd71a129b2deafab00d3ba0032451ac10d1f5a2c",
+              "content_chars": 220,
+              "content_span": [
+                2183,
+                2405
+              ],
+              "anchors_in_content": [
+                "law2012-art19-p1"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 4,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.0314980149269104,
+              "rerank_score": 0.0314980149269104,
+              "content_sha256": "0c20e15f7a0595a56a551449ceac88eeb37d582b9d0386746632398b484e625a",
+              "content_chars": 204,
+              "content_span": [
+                4193,
+                4399
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 5,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.0314980149269104,
+              "rerank_score": 0.0314980149269104,
+              "content_sha256": "1a5a81b203afd693150fc181ee49cdb199c3f0ac49ec003ab07e07ef5d5eb7dd",
+              "content_chars": 185,
+              "content_span": [
+                10058,
+                10246
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 6,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.03083491325378418,
+              "rerank_score": 0.03083491325378418,
+              "content_sha256": "aba7e83e797b61dcddc3bdcf8ac5e4c4424e5e323389a538605ce04371adb42a",
+              "content_chars": 185,
+              "content_span": [
+                4379,
+                4566
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 7,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.03030303120613098,
+              "rerank_score": 0.03030303120613098,
+              "content_sha256": "365a0a28d6d82c51c00d7f6195785f47dadc0f112e727507af96d24a1df0723f",
+              "content_chars": 225,
+              "content_span": [
+                5269,
+                5497
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 8,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.02941812574863434,
+              "rerank_score": 0.02941812574863434,
+              "content_sha256": "d7c4423a2275c09e00a272e098315ffd49b77365085de25ac1a4054169e03def",
+              "content_chars": 200,
+              "content_span": [
+                8805,
+                9009
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 9,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.029083244502544403,
+              "rerank_score": 0.029083244502544403,
+              "content_sha256": "e2fe1ba1867ee5af009fea697bcba42e1b937b20bb774cf75a357ae0d620d63d",
+              "content_chars": 201,
+              "content_span": [
+                5087,
+                5290
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 10,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.029009878635406494,
+              "rerank_score": 0.029009878635406494,
+              "content_sha256": "7e987b0ca195efd0aa30463f01f2b481b6f82c5f01a6f42ac4a5c6328adc4605",
+              "content_chars": 186,
+              "content_span": [
+                4723,
+                4909
+              ],
+              "anchors_in_content": [
+                "law2012-art41-p1"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            }
+          ]
+        },
+        {
+          "step_id": "query-rerank-on",
+          "type": "query",
+          "http_status": 200,
+          "result_count": 10,
+          "results": [
+            {
+              "rank": 1,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.6119354367256165,
+              "rerank_score": 0.9158244729042053,
+              "content_sha256": "e851341b1c8631cdebb5736e4727d53567da0dd3b279b4621e76172415777b55",
+              "content_chars": 155,
+              "content_span": [
+                3864,
+                4023
+              ],
+              "anchors_in_content": [
+                "law2012-art37-probation-notice"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 2,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.23494964838027954,
+              "rerank_score": 0.3428977131843567,
+              "content_sha256": "0e66e363c36abf2df22a53e3bbdedc407cbb4ef36ae5d5231c42a65f0d8cf0ad",
+              "content_chars": 172,
+              "content_span": [
+                2385,
+                2560
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 3,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.23012742400169373,
+              "rerank_score": 0.33652275800704956,
+              "content_sha256": "aba7e83e797b61dcddc3bdcf8ac5e4c4424e5e323389a538605ce04371adb42a",
+              "content_chars": 185,
+              "content_span": [
+                4379,
+                4566
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 4,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.15005502104759216,
+              "rerank_score": 0.21543937921524048,
+              "content_sha256": "d7c4423a2275c09e00a272e098315ffd49b77365085de25ac1a4054169e03def",
+              "content_chars": 200,
+              "content_span": [
+                8805,
+                9009
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 5,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.06985592097043991,
+              "rerank_score": 0.09265816956758499,
+              "content_sha256": "e6fb9d3d7a67bb1bf0bd7536bd71a129b2deafab00d3ba0032451ac10d1f5a2c",
+              "content_chars": 220,
+              "content_span": [
+                2183,
+                2405
+              ],
+              "anchors_in_content": [
+                "law2012-art19-p1"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 6,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.042370837181806564,
+              "rerank_score": 0.050894226878881454,
+              "content_sha256": "0c20e15f7a0595a56a551449ceac88eeb37d582b9d0386746632398b484e625a",
+              "content_chars": 204,
+              "content_span": [
+                4193,
+                4399
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 7,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.02932935208082199,
+              "rerank_score": 0.03214067965745926,
+              "content_sha256": "7e987b0ca195efd0aa30463f01f2b481b6f82c5f01a6f42ac4a5c6328adc4605",
+              "content_chars": 186,
+              "content_span": [
+                4723,
+                4909
+              ],
+              "anchors_in_content": [
+                "law2012-art41-p1"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 8,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.0203083548694849,
+              "rerank_score": 0.017364611849188805,
+              "content_sha256": "1a5a81b203afd693150fc181ee49cdb199c3f0ac49ec003ab07e07ef5d5eb7dd",
+              "content_chars": 185,
+              "content_span": [
+                10058,
+                10246
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 9,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.018500184640288353,
+              "rerank_score": 0.015128768049180508,
+              "content_sha256": "365a0a28d6d82c51c00d7f6195785f47dadc0f112e727507af96d24a1df0723f",
+              "content_chars": 225,
+              "content_span": [
+                5269,
+                5497
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 10,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.014388112351298332,
+              "rerank_score": 0.009791603311896324,
+              "content_sha256": "eccf36697da84375b35c0db8717b1a6d679138f6b192868b59edda5cec6c0dcf",
+              "content_chars": 217,
+              "content_span": [
+                4889,
+                5107
+              ],
+              "anchors_in_content": [
+                "law2012-art41-p2",
+                "law2012-art41-p3"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            }
+          ]
+        }
+      ],
+      "assertions": [
+        {
+          "step_before": "query-rerank-off",
+          "step_after": "query-rerank-on",
+          "anchor": "law2012-art37-probation-notice",
+          "type": "anchor_rank_improves",
+          "pass": true,
+          "reason": "rank before 2, after 1"
+        },
+        {
+          "step": "query-rerank-on",
+          "anchor": "law2012-art37-probation-notice",
+          "max_rank": 1,
+          "type": "anchor_in_result",
+          "pass": true,
+          "reason": "anchor found at rank 1"
+        }
+      ]
+    },
+    {
+      "case_id": "llm-extraction-at-ingest",
+      "capability": "llm_enrichment",
+      "title": "Model extraction at ingest: parties, amount and term of a contract",
+      "status": "dropped",
+      "dropped_reason": "Dropped on Cortrix main 6c6e39b. With enricher_llm configured, ingestion extracted the parties, amounts and dates as generic ORG, MONEY and DATE entities and stored them, but no REST endpoint returns stored entities, so an Agent cannot read the extraction through the API, SDK or MCP.",
+      "steps": [],
+      "assertions": []
+    },
+    {
+      "case_id": "cross-namespace-query",
+      "capability": "cross_namespace_query",
+      "title": "Statutes and contracts in separate namespaces, one query across both",
+      "status": "passed",
+      "steps": [
+        {
+          "step_id": "query-both",
+          "type": "query",
+          "http_status": 200,
+          "result_count": 8,
+          "results": [
+            {
+              "rank": 1,
+              "document_id": "template-v2",
+              "doc_id": "01MAC53GQ0ETGQ0CAK1YPK4J98",
+              "namespace": "cu-legal-contracts",
+              "score": 0.03306011110544205,
+              "rerank_score": 0.03306011110544205,
+              "content_sha256": "39be8aca7ea965d6725caa87a31d827bd420d83923f2bb926e92643c365c5f4d",
+              "content_chars": 248,
+              "content_span": [
+                0,
+                252
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 2,
+              "document_id": "template-v2",
+              "doc_id": "01MAC53GQ0ETGQ0CAK1YPK4J98",
+              "namespace": "cu-legal-contracts",
+              "score": 0.03306011110544205,
+              "rerank_score": 0.03306011110544205,
+              "content_sha256": "e09b90774f6000bc764bece8c7256361d71bcf4475f3bcadd47ac6df2b11557f",
+              "content_chars": 201,
+              "content_span": [
+                230,
+                439
+              ],
+              "anchors_in_content": [
+                "template-v2-probation-length",
+                "template-v2-probation-wage"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 3,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.03279569745063782,
+              "rerank_score": 0.03279569745063782,
+              "content_sha256": "e6fb9d3d7a67bb1bf0bd7536bd71a129b2deafab00d3ba0032451ac10d1f5a2c",
+              "content_chars": 220,
+              "content_span": [
+                2183,
+                2405
+              ],
+              "anchors_in_content": [
+                "law2012-art19-p1"
+              ],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 4,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.03253968432545662,
+              "rerank_score": 0.03253968432545662,
+              "content_sha256": "d7c4423a2275c09e00a272e098315ffd49b77365085de25ac1a4054169e03def",
+              "content_chars": 200,
+              "content_span": [
+                8805,
+                9009
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 5,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.03201844170689583,
+              "rerank_score": 0.03201844170689583,
+              "content_sha256": "5e2f12ed8661e6c6d875e9d905101f13379f1f774cd053f954f5de9fa433e49f",
+              "content_chars": 123,
+              "content_span": [
+                1952,
+                2076
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 6,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.03201844170689583,
+              "rerank_score": 0.03201844170689583,
+              "content_sha256": "0e66e363c36abf2df22a53e3bbdedc407cbb4ef36ae5d5231c42a65f0d8cf0ad",
+              "content_chars": 172,
+              "content_span": [
+                2385,
+                2560
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 7,
+              "document_id": "law-2012",
+              "doc_id": "01MAC5200209NGM5GEN8PEEK54",
+              "namespace": "cu-legal-statutes",
+              "score": 0.0320020467042923,
+              "rerank_score": 0.0320020467042923,
+              "content_sha256": "1a5a81b203afd693150fc181ee49cdb199c3f0ac49ec003ab07e07ef5d5eb7dd",
+              "content_chars": 185,
+              "content_span": [
+                10058,
+                10246
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            },
+            {
+              "rank": 8,
+              "document_id": "template-v2",
+              "doc_id": "01MAC53GQ0ETGQ0CAK1YPK4J98",
+              "namespace": "cu-legal-contracts",
+              "score": 0.0320020467042923,
+              "rerank_score": 0.0320020467042923,
+              "content_sha256": "3ed2cdcaeceb5973567139435226c485ea4f02a8d3a559dd1ee2429537424d04",
+              "content_chars": 199,
+              "content_span": [
+                414,
+                620
+              ],
+              "anchors_in_content": [],
+              "parent_sha256": null,
+              "parent_chars": 0,
+              "anchors_in_parent": []
+            }
+          ]
+        }
+      ],
+      "assertions": [
+        {
+          "step": "query-both",
+          "namespaces": [
+            "cu-legal-statutes",
+            "cu-legal-contracts"
+          ],
+          "type": "namespaces_present",
+          "pass": true,
+          "reason": "all namespaces present"
+        },
+        {
+          "step": "query-both",
+          "document_ids": [
+            "law-2012",
+            "template-v2"
+          ],
+          "type": "results_only_from_documents",
+          "pass": true,
+          "reason": "all results from allowed documents"
+        },
+        {
+          "step": "query-both",
+          "anchor": "law2012-art19-p1",
+          "max_rank": 8,
+          "type": "anchor_in_result",
+          "pass": true,
+          "reason": "anchor found at rank 3"
+        },
+        {
+          "step": "query-both",
+          "anchor": "template-v2-probation-length",
+          "max_rank": 8,
+          "type": "anchor_in_result",
+          "pass": true,
+          "reason": "anchor found at rank 2"
+        }
+      ]
+    },
+    {
+      "case_id": "template-change-log",
+      "capability": "operation_log",
+      "title": "Replacing the contract template leaves an entry in the operation log",
+      "status": "dropped",
+      "dropped_reason": "Dropped on Cortrix main 6c6e39b. Multipart uploads, including the replacement of the template under the same filename, wrote no operation-log entry; namespace creation was logged under user_id anonymous, which GET /api/v1/operations does not return to the default caller when authentication is off.",
+      "steps": [],
+      "assertions": []
+    }
+  ],
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "dropped": 2
+  },
+  "assertion_counts": {
+    "passed": 11,
+    "failed": 0
+  }
+}

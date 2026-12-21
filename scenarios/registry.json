@@ -21,7 +21,7 @@
       "validation_contract": "cortrix-universe-legal-zh/expected/validation.json",
       "human_guide": "cortrix-universe-legal-zh/README.md",
       "status": "candidate",
-      "latest_candidate": null
+      "latest_candidate": "cortrix-universe-legal-zh/evidence/latest-candidate.json"
     }
   ]
 }

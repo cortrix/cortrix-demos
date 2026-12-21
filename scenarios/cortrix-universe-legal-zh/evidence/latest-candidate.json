@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "run_id": "cortrix-universe-legal-zh-20261221T111540Z",
+  "result": "evidence/runs/cortrix-universe-legal-zh-20261221T111540Z/matrix-result.json",
+  "manifest": "evidence/runs/cortrix-universe-legal-zh-20261221T111540Z/run-manifest.json",
+  "passed": 4,
+  "failed": 0,
+  "dropped": 2
+}
