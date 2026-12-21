@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "scenario_id": "cortrix-universe-legal-zh",
+  "namespaces": [
+    {
+      "id": "cu-legal-statutes",
+      "role": "statutes"
+    },
+    {
+      "id": "cu-legal-contracts",
+      "role": "contracts"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "law-2007",
+      "path": "documents/statutes/labor-contract-law-2007.md",
+      "namespace": "cu-legal-statutes",
+      "upload_filename": "labor-contract-law-2007.md",
+      "upload_metadata": {
+        "tags": [
+          "labor-contract-law",
+          "superseded"
+        ],
+        "effective_from": "2008-01-01",
+        "effective_to": "2013-06-30"
+      },
+      "provenance": {
+        "kind": "official",
+        "source_url": "https://www.gov.cn/gongbao/content/2007/content_711013.htm",
+        "license_basis": "Statutory text. Article 5(1) of the PRC Copyright Law (2020 amendment) excludes laws, regulations and their official translations from copyright protection.",
+        "retrieved_on": "2026-12-21",
+        "note": "Text as published in the State Council Gazette 2007 No. 23; identical, article by article, to the text on npc.gov.cn. Converted to Markdown: one paragraph per article, chapter and section headings as Markdown headings."
+      },
+      "sha256": "189e89ade21d5a4d1564bf9292d9021259258189c3d4f47b7972ba5060395ac7"
+    },
+    {
+      "document_id": "law-2012",
+      "path": "documents/statutes/labor-contract-law-2012.md",
+      "namespace": "cu-legal-statutes",
+      "upload_filename": "labor-contract-law-2012.md",
+      "upload_metadata": {
+        "tags": [
+          "labor-contract-law",
+          "in-force"
+        ],
+        "effective_from": "2013-07-01"
+      },
+      "provenance": {
+        "kind": "official",
+        "source_url": "https://www.gov.cn/flfg/2012-12/28/content_2305571.htm",
+        "license_basis": "Statutory text. Article 5(1) of the PRC Copyright Law (2020 amendment) excludes laws, regulations and their official translations from copyright protection.",
+        "retrieved_on": "2026-12-21",
+        "note": "The 2007 text with the four articles replaced by the official 2012 amendment decision (Articles 57, 63, 66 and 92). The resulting article text is identical to the consolidated text published at https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/fl/202011/t20201102_394622.html (SHA-256 of all article text with whitespace removed matched on 2026-12-21)."
+      },
+      "sha256": "18764281179367ae8e5eca78eda8ae4aaa579a533b757fa802db944af98aa913"
+    },
+    {
+      "document_id": "template-v1",
+      "path": "documents/contracts/labor-contract-template-v1.md",
+      "namespace": "cu-legal-contracts",
+      "upload_filename": "labor-contract-template.md",
+      "upload_metadata": {
+        "tags": [
+          "template"
+        ]
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "note": "Synthetic document of fictional Cortrix Universe companies; marked as fictional in its header. Version 1 of the CTX-SHOP employment contract template, with four clauses that the law does not allow, placed on purpose."
+      },
+      "sha256": "5b71cab4a3e1a214827d45306963dd371c081a8a407876daef2e60f5df4efd52"
+    },
+    {
+      "document_id": "template-v2",
+      "path": "documents/contracts/labor-contract-template-v2.md",
+      "namespace": "cu-legal-contracts",
+      "upload_filename": "labor-contract-template.md",
+      "upload_metadata": {
+        "tags": [
+          "template"
+        ]
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "note": "Synthetic document of fictional Cortrix Universe companies; marked as fictional in its header. Version 2 after the CTX-LEX review; uploaded under the same filename, so it replaces version 1."
+      },
+      "sha256": "e38af1fdb33399ba1a80e4a744d7d1a012ad437163be37aedea97ae6af21b56c"
+    },
+    {
+      "document_id": "services-agreement",
+      "path": "documents/contracts/legal-services-agreement-2026.md",
+      "namespace": "cu-legal-contracts",
+      "upload_filename": "legal-services-agreement-2026.md",
+      "upload_metadata": {
+        "tags": [
+          "synthetic"
+        ]
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "note": "Synthetic document of fictional Cortrix Universe companies; marked as fictional in its header. Retainer agreement between CTX-SHOP and CTX-LEX: parties, fee and term for the extraction case."
+      },
+      "sha256": "59e37f76ad1057577b8df094548093ded7ad2a95eb4607e4afea99b8c1400881"
+    },
+    {
+      "document_id": "review-memo",
+      "path": "documents/contracts/template-review-memo-20260908.md",
+      "namespace": "cu-legal-contracts",
+      "upload_filename": "template-review-memo-20260908.md",
+      "upload_metadata": {
+        "tags": [
+          "synthetic"
+        ]
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "note": "Synthetic document of fictional Cortrix Universe companies; marked as fictional in its header. CTX-LEX review memo listing what version 1 of the template has to change."
+      },
+      "sha256": "dc5e15f5bfdb8dbfb0be44618a3fdba595fdc829ef8e8ffb70038306c847629b"
+    }
+  ]
+}

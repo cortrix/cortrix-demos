@@ -7,10 +7,11 @@ import subprocess
 import sys
 
 from .acceptance import record_screenshot, stage_accepted, verify_accepted
-from .catalog import default_scenario_id, describe_scenario, list_scenarios, load_external_call_policy, require_runnable_scenario, validate_catalog
+from .catalog import default_scenario_id, describe_scenario, list_scenarios, load_external_call_policy, require_runnable_scenario, scenario_kind, validate_catalog
 from .errors import DemoContractError
 from .fresh_clone import verify_fresh_clone
 from .io import read_json, write_json
+from .matrix import DEFAULT_POLL_INTERVAL_SECONDS, DEFAULT_WAIT_TIMEOUT_SECONDS, matrix_plan, run_matrix, stage_matrix_candidate
 from .live import execute_with_retry
 from .preflight import REVIEWED_ATTEMPT_LIMITS, full_stack_preflight, verify_runtime, verify_source
 from .resolver import apply_lifecycle_resolver
@@ -164,6 +165,8 @@ def command_record_screenshot(args: argparse.Namespace) -> None:
 def command_verify_accepted(args: argparse.Namespace) -> None:
     root = args.root.resolve()
     scenario_id = resolve_scenario_id(root, args.scenario)
+    if scenario_kind(root, scenario_id) != "comparison":
+        raise DemoContractError("Capability matrix scenarios have no accepted comparison evidence", code="CX_DEMO_SCENARIO_KIND_MISMATCH", structured_data={"scenario_id": scenario_id, "next_action": "Use ./democtl describe to read the latest candidate pointer."})
     run_id = args.run_id or describe_scenario(root, scenario_id)["accepted_evidence"]["run_id"]
     if not isinstance(run_id, str) or not run_id:
         raise DemoContractError("Accepted evidence pointer does not identify a run")
@@ -172,6 +175,41 @@ def command_verify_accepted(args: argparse.Namespace) -> None:
 
 def command_fresh_clone_verify(args: argparse.Namespace) -> None:
     print(json.dumps(verify_fresh_clone(args.root.resolve(), args.run_id), ensure_ascii=True, indent=2))
+
+
+def command_run_matrix(args: argparse.Namespace) -> int:
+    root = args.root.resolve()
+    scenario_id = resolve_scenario_id(root, args.scenario)
+    if args.dry_run:
+        print(json.dumps(matrix_plan(root, scenario_id, args.case), ensure_ascii=True, indent=2))
+        return 0
+    outcome = run_matrix(
+        root,
+        scenario_id,
+        args.base_url,
+        out_dir=args.out,
+        case_ids=args.case,
+        wait_timeout=args.timeout,
+        api_key_env=args.api_key_env,
+        raw_dir=args.raw_dir,
+        poll_interval=args.poll_interval,
+    )
+    failed = outcome["assertion_counts"]["failed"] > 0 or outcome["counts"]["failed"] > 0
+    summary = {
+        "status": "failed" if failed else "pass",
+        "run_id": outcome["run_id"],
+        "counts": outcome["counts"],
+        "assertion_counts": outcome["assertion_counts"],
+        "out": str(outcome["out"]),
+        "external_calls": True,
+    }
+    print(json.dumps(summary, ensure_ascii=True, indent=2))
+    return 1 if failed else 0
+
+
+def command_stage_matrix_candidate(args: argparse.Namespace) -> None:
+    root = args.root.resolve()
+    print(json.dumps(stage_matrix_candidate(root, resolve_scenario_id(root, args.scenario), args.run_id), ensure_ascii=True, indent=2))
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -288,6 +326,25 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument("--run-id", help="Accepted run ID. Omit it to follow the scenario's accepted-run pointer.")
     verify.set_defaults(handler=command_verify_accepted)
 
+    matrix = subparsers.add_parser("run-matrix", help="Run a capability_matrix scenario against a live Cortrix API.")
+    matrix.add_argument("--root", type=Path, default=Path.cwd())
+    matrix.add_argument("--scenario", required=True)
+    matrix.add_argument("--base-url", required=True, help="Cortrix server base URL, without the /api/v1 prefix.")
+    matrix.add_argument("--out", type=Path, help="Evidence directory. Defaults to scenarios/<id>/evidence/runs/<run-id>/.")
+    matrix.add_argument("--case", action="append", help="Run only this case ID. Repeat for several cases.")
+    matrix.add_argument("--timeout", type=float, default=DEFAULT_WAIT_TIMEOUT_SECONDS, help="Seconds to wait for each uploaded document to finish processing.")
+    matrix.add_argument("--poll-interval", type=float, default=DEFAULT_POLL_INTERVAL_SECONDS, help="Seconds between document status polls.")
+    matrix.add_argument("--api-key-env", help="Name of the environment variable that holds a bearer token. The value is never printed.")
+    matrix.add_argument("--raw-dir", type=Path, help="Private directory outside the repository for full request and response JSON.")
+    matrix.add_argument("--dry-run", action="store_true", help="Print the plan as JSON and make no network calls.")
+    matrix.set_defaults(handler=command_run_matrix)
+
+    stage_matrix = subparsers.add_parser("stage-matrix-candidate", help="Write the latest-candidate pointer for a recorded matrix run.")
+    stage_matrix.add_argument("--root", type=Path, default=Path.cwd())
+    stage_matrix.add_argument("--scenario", required=True)
+    stage_matrix.add_argument("--run-id", required=True)
+    stage_matrix.set_defaults(handler=command_stage_matrix_candidate)
+
     fresh = subparsers.add_parser("fresh-clone-verify")
     fresh.add_argument("--root", type=Path, default=Path.cwd())
     fresh.add_argument("--run-id")
@@ -298,7 +355,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> int:
     args = build_parser().parse_args()
     try:
-        args.handler(args)
+        code = args.handler(args)
+        if isinstance(code, int):
+            return code
     except (DemoContractError, OSError, subprocess.CalledProcessError) as exc:
         message = str(exc)
         paths = [Path.cwd().resolve()]

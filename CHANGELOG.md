@@ -4,6 +4,8 @@ All notable changes to this repository will be documented here after the first a
 
 ## Unreleased
 
+- Added the `capability_matrix` scenario kind: fixture documents loaded into Cortrix namespaces, one capability per case through the REST API, deterministic anchor assertions, `run-matrix` and `stage-matrix-candidate` commands, and ASCII-only evidence.
+- Added the Cortrix Universe, a fixed set of five fictional companies shared by demos, and its first scenario, `cortrix-universe-legal-zh` (Chinese data, candidate status).
 - Added the private bootstrap for the `order-api-field-migration` scenario.
 - Added shared runner, evidence-schema, and read-only viewer contracts.
 - Defined scenario contract `1.1.0` with separate dense, BGE cross-encoder, Full Stack final-order, and application-policy evidence.

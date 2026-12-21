@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "scenario_id": "cortrix-universe-legal-zh",
+  "setup": [
+    {
+      "step_id": "create-statutes",
+      "type": "create_namespace",
+      "namespace": "cu-legal-statutes"
+    },
+    {
+      "step_id": "create-contracts",
+      "type": "create_namespace",
+      "namespace": "cu-legal-contracts"
+    },
+    {
+      "step_id": "upload-law-2007",
+      "type": "upload",
+      "document_id": "law-2007"
+    },
+    {
+      "step_id": "upload-law-2012",
+      "type": "upload",
+      "document_id": "law-2012"
+    },
+    {
+      "step_id": "upload-template-v1",
+      "type": "upload",
+      "document_id": "template-v1"
+    },
+    {
+      "step_id": "upload-services-agreement",
+      "type": "upload",
+      "document_id": "services-agreement"
+    },
+    {
+      "step_id": "upload-review-memo",
+      "type": "upload",
+      "document_id": "review-memo"
+    },
+    {
+      "step_id": "upload-template-v2",
+      "type": "upload",
+      "document_id": "template-v2"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "metadata-tag-filter",
+      "capability": "metadata_filter",
+      "title": "Two versions of one law: a tag filter keeps only the version in force",
+      "steps": [
+        {
+          "step_id": "query-no-filter",
+          "type": "query",
+          "body": {
+            "query": "经营劳务派遣业务，注册资本最低要多少？",
+            "namespaces": [
+              "cu-legal-statutes"
+            ],
+            "top_k": 5,
+            "granularity": "chunk",
+            "crag": false
+          }
+        },
+        {
+          "step_id": "query-in-force",
+          "type": "query",
+          "body": {
+            "query": "经营劳务派遣业务，注册资本最低要多少？",
+            "namespaces": [
+              "cu-legal-statutes"
+            ],
+            "top_k": 5,
+            "filter": {
+              "tags": [
+                "in-force"
+              ]
+            },
+            "granularity": "chunk",
+            "crag": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "parent-child-article",
+      "capability": "parent_child_chunking",
+      "title": "A hit on two paragraphs of a long article returns the whole article as parent context",
+      "steps": [
+        {
+          "step_id": "query-with-parent",
+          "type": "query",
+          "body": {
+            "query": "裁员时应当优先留用哪些员工？",
+            "namespaces": [
+              "cu-legal-statutes"
+            ],
+            "top_k": 3,
+            "filter": {
+              "tags": [
+                "in-force"
+              ]
+            },
+            "include_parent": true,
+            "parent_expand_top_k": 3,
+            "granularity": "chunk",
+            "crag": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "rerank-applicable-article",
+      "capability": "rerank",
+      "title": "Many articles mention the probation period; the reranker puts the applicable one first",
+      "steps": [
+        {
+          "step_id": "query-rerank-off",
+          "type": "query",
+          "body": {
+            "query": "员工在试用期内想辞职，要提前几天通知？",
+            "namespaces": [
+              "cu-legal-statutes"
+            ],
+            "top_k": 10,
+            "filter": {
+              "tags": [
+                "in-force"
+              ]
+            },
+            "rerank": false,
+            "granularity": "chunk",
+            "crag": false
+          }
+        },
+        {
+          "step_id": "query-rerank-on",
+          "type": "query",
+          "body": {
+            "query": "员工在试用期内想辞职，要提前几天通知？",
+            "namespaces": [
+              "cu-legal-statutes"
+            ],
+            "top_k": 10,
+            "filter": {
+              "tags": [
+                "in-force"
+              ]
+            },
+            "rerank": true,
+            "granularity": "chunk",
+            "crag": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "llm-extraction-at-ingest",
+      "capability": "llm_enrichment",
+      "title": "Model extraction at ingest: parties, amount and term of a contract",
+      "steps": [
+        {
+          "step_id": "query-agreement",
+          "type": "query",
+          "body": {
+            "query": "CTX-LEX 律师事务所的常年法律顾问合同，当事方、金额和期限是什么？",
+            "namespaces": [
+              "cu-legal-contracts"
+            ],
+            "top_k": 3,
+            "granularity": "chunk",
+            "crag": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "cross-namespace-query",
+      "capability": "cross_namespace_query",
+      "title": "Statutes and contracts in separate namespaces, one query across both",
+      "steps": [
+        {
+          "step_id": "query-both",
+          "type": "query",
+          "body": {
+            "query": "试用期最长可以约定多久？CTX-SHOP 的劳动合同模板是怎么写的？",
+            "namespaces": [
+              "cu-legal-statutes",
+              "cu-legal-contracts"
+            ],
+            "top_k": 8,
+            "filter": {
+              "tags": [
+                "in-force",
+                "template"
+              ]
+            },
+            "rerank": false,
+            "granularity": "chunk",
+            "crag": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "template-change-log",
+      "capability": "operation_log",
+      "title": "Replacing the contract template leaves an entry in the operation log",
+      "steps": [
+        {
+          "step_id": "operations-upload",
+          "type": "operations",
+          "params": {
+            "action": "upload",
+            "limit": "50"
+          }
+        }
+      ]
+    }
+  ]
+}

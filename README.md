@@ -130,6 +130,12 @@ The constructed corpus isolates a common version-conflict failure mode. A failin
 
 PostgreSQL and pgvector can filter lifecycle metadata; this Run A profile intentionally does not. Cortrix supplies multi-path retrieval and ranking evidence. The application owns lifecycle validation.
 
+## Cortrix Universe scenarios
+
+Capability matrix scenarios load fixture documents into Cortrix and check one capability per case through the REST API. Their synthetic documents belong to the [Cortrix Universe](docs/cortrix-universe.md), a fixed set of fictional companies.
+
+- [Cortrix Universe: Legal (zh-CN)](scenarios/cortrix-universe-legal-zh/README.md): two official versions of a Chinese labor law and a fictional company's contract template. Metadata filter, parent-child chunking, reranking, and cross-namespace query pass on the pinned source revision; two cases are dropped with recorded reasons. Status: candidate.
+
 ## Extend the demos
 
 The core ownership chain is:

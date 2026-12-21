@@ -120,7 +120,7 @@ class CatalogTests(unittest.TestCase):
 
             self.assertEqual([], validate_scenario(root, second_id))
             self.assertEqual([], validate_catalog(root))
-            self.assertEqual({"order-api-field-migration", second_id}, {item["id"] for item in list_scenarios(root)})
+            self.assertLessEqual({"order-api-field-migration", second_id}, {item["id"] for item in list_scenarios(root)})
 
     def test_external_call_policy_is_fail_closed_at_one_dollar(self) -> None:
         policy = load_external_call_policy(ROOT)

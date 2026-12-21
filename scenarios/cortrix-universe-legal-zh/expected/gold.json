@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "scenario_id": "cortrix-universe-legal-zh",
+  "anchors": {
+    "law2012-labor-dispatch-capital": {
+      "document_id": "law-2012",
+      "text": "注册资本不得少于人民币二百万元"
+    },
+    "law2007-labor-dispatch-capital": {
+      "document_id": "law-2007",
+      "text": "注册资本不得少于五十万元"
+    },
+    "law2012-art19-p1": {
+      "document_id": "law-2012",
+      "text": "劳动合同期限三个月以上不满一年的，试用期不得超过一个月"
+    },
+    "law2012-art41-p1": {
+      "document_id": "law-2012",
+      "text": "需要裁减人员二十人以上或者裁减不足二十人但占企业职工总数百分之十以上的"
+    },
+    "law2012-art41-p2": {
+      "document_id": "law-2012",
+      "text": "裁减人员时，应当优先留用下列人员"
+    },
+    "law2012-art41-p3": {
+      "document_id": "law-2012",
+      "text": "在六个月内重新招用人员的，应当通知被裁减的人员"
+    },
+    "law2012-art37-probation-notice": {
+      "document_id": "law-2012",
+      "text": "劳动者在试用期内提前三日通知用人单位"
+    },
+    "template-v2-probation-length": {
+      "document_id": "template-v2",
+      "text": "合同期限一年以上不满三年的，试用期不超过二个月"
+    },
+    "template-v2-probation-wage": {
+      "document_id": "template-v2",
+      "text": "本合同约定月工资的百分之八十"
+    },
+    "template-v1-probation-length": {
+      "document_id": "template-v1",
+      "text": "合同期限一年的，试用期为三个月"
+    },
+    "template-v1-probation-wage": {
+      "document_id": "template-v1",
+      "text": "本合同约定月工资的百分之七十"
+    }
+  },
+  "cases": {
+    "metadata-tag-filter": {
+      "expected_answer": "不少于人民币二百万元（2012 年修正、2013 年 7 月 1 日起施行的第五十七条）。不加过滤时，已被修正的 2007 年版「不得少于五十万元」也会被检索出来。",
+      "assertions": [
+        {
+          "type": "anchor_in_result",
+          "step": "query-no-filter",
+          "anchor": "law2007-labor-dispatch-capital",
+          "max_rank": 5
+        },
+        {
+          "type": "results_only_from_documents",
+          "step": "query-in-force",
+          "document_ids": [
+            "law-2012"
+          ]
+        },
+        {
+          "type": "anchor_in_result",
+          "step": "query-in-force",
+          "anchor": "law2012-labor-dispatch-capital",
+          "max_rank": 1
+        }
+      ]
+    },
+    "parent-child-article": {
+      "expected_answer": "第四十一条第二款：与本单位订立较长期限的固定期限劳动合同的；与本单位订立无固定期限劳动合同的；家庭无其他就业人员，有需要扶养的老人或者未成年人的。命中的子块只有第二、三款，父块返回整条第四十一条，连同第一款（什么情况下可以裁员）。",
+      "assertions": [
+        {
+          "type": "anchor_in_result",
+          "step": "query-with-parent",
+          "anchor": "law2012-art41-p2",
+          "max_rank": 1
+        },
+        {
+          "type": "anchor_in_parent",
+          "step": "query-with-parent",
+          "rank": 1,
+          "anchors": [
+            "law2012-art41-p1",
+            "law2012-art41-p2",
+            "law2012-art41-p3"
+          ]
+        }
+      ]
+    },
+    "rerank-applicable-article": {
+      "expected_answer": "提前三日通知用人单位（第三十七条）。",
+      "assertions": [
+        {
+          "type": "anchor_rank_improves",
+          "step_before": "query-rerank-off",
+          "step_after": "query-rerank-on",
+          "anchor": "law2012-art37-probation-notice"
+        },
+        {
+          "type": "anchor_in_result",
+          "step": "query-rerank-on",
+          "anchor": "law2012-art37-probation-notice",
+          "max_rank": 1
+        }
+      ]
+    },
+    "llm-extraction-at-ingest": {
+      "expected_answer": "当事方：CTX-SHOP 电子商务有限公司（委托方）、CTX-LEX 律师事务所（受托方）；金额：年度顾问费人民币 48,000 元，分两期各 24,000 元；期限：2026 年 1 月 1 日至 2026 年 12 月 31 日。",
+      "assertions": [],
+      "dropped": {
+        "reason": "Dropped on Cortrix main 6c6e39b. With enricher_llm configured, ingestion extracted the parties, amounts and dates as generic ORG, MONEY and DATE entities and stored them, but no REST endpoint returns stored entities, so an Agent cannot read the extraction through the API, SDK or MCP."
+      }
+    },
+    "cross-namespace-query": {
+      "expected_answer": "法律规定：一年以上不满三年的劳动合同，试用期不得超过二个月（第十九条）；CTX-SHOP 第 2 版模板写的是一年期合同试用期不超过二个月，与法律一致。",
+      "assertions": [
+        {
+          "type": "namespaces_present",
+          "step": "query-both",
+          "namespaces": [
+            "cu-legal-statutes",
+            "cu-legal-contracts"
+          ]
+        },
+        {
+          "type": "results_only_from_documents",
+          "step": "query-both",
+          "document_ids": [
+            "law-2012",
+            "template-v2"
+          ]
+        },
+        {
+          "type": "anchor_in_result",
+          "step": "query-both",
+          "anchor": "law2012-art19-p1",
+          "max_rank": 8
+        },
+        {
+          "type": "anchor_in_result",
+          "step": "query-both",
+          "anchor": "template-v2-probation-length",
+          "max_rank": 8
+        }
+      ]
+    },
+    "template-change-log": {
+      "expected_answer": "操作日志里有两次上传 labor-contract-template.md：第一次是新文件，第二次是替换旧版本。",
+      "assertions": [],
+      "dropped": {
+        "reason": "Dropped on Cortrix main 6c6e39b. Multipart uploads, including the replacement of the template under the same filename, wrote no operation-log entry; namespace creation was logged under user_id anonymous, which GET /api/v1/operations does not return to the default caller when authentication is off."
+      }
+    }
+  }
+}

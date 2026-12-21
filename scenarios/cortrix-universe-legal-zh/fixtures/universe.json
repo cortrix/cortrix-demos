@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "universe": "Cortrix Universe",
+  "universe_zh": "Cortrix 宇宙",
+  "fictional": true,
+  "notice_zh": "Cortrix 宇宙中的公司、人物和事件均为虚构，仅用于演示，不是真实机构，也不构成专业意见。",
+  "companies": [
+    {
+      "id": "ctx-lex",
+      "name_zh": "CTX-LEX 律师事务所",
+      "name_en": "CTX-LEX Legal Services",
+      "industry": "legal"
+    },
+    {
+      "id": "ctx-tax",
+      "name_zh": "CTX-TAX 财税服务有限公司",
+      "name_en": "CTX-TAX Accounting Services",
+      "industry": "tax_and_accounting"
+    },
+    {
+      "id": "ctx-bid",
+      "name_zh": "CTX-BID 招标代理有限公司",
+      "name_en": "CTX-BID Tendering Agency",
+      "industry": "tendering"
+    },
+    {
+      "id": "ctx-edu",
+      "name_zh": "CTX-EDU 培训学校",
+      "name_en": "CTX-EDU Training School",
+      "industry": "education"
+    },
+    {
+      "id": "ctx-shop",
+      "name_zh": "CTX-SHOP 电子商务有限公司",
+      "name_en": "CTX-SHOP E-commerce Company",
+      "industry": "ecommerce"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "ctx-lex",
+      "to": "ctx-shop",
+      "relation": "retained_counsel",
+      "description_zh": "常年法律顾问，审阅劳动合同模板",
+      "used_by_scenarios": [
+        "cortrix-universe-legal-zh"
+      ]
+    },
+    {
+      "from": "ctx-lex",
+      "to": "ctx-bid",
+      "relation": "compliance_review",
+      "description_zh": "招标文件的合规审查",
+      "used_by_scenarios": []
+    },
+    {
+      "from": "ctx-tax",
+      "to": "ctx-edu",
+      "relation": "bookkeeping",
+      "description_zh": "代理记账",
+      "used_by_scenarios": []
+    },
+    {
+      "from": "ctx-tax",
+      "to": "ctx-shop",
+      "relation": "export_tax_refund",
+      "description_zh": "出口退税申报",
+      "used_by_scenarios": []
+    },
+    {
+      "from": "ctx-edu",
+      "to": "ctx-bid",
+      "relation": "procurement_agency",
+      "description_zh": "委托采购教室设备",
+      "used_by_scenarios": []
+    },
+    {
+      "from": "ctx-shop",
+      "to": "ctx-edu",
+      "relation": "bidder",
+      "description_zh": "投标培训学校的采购项目",
+      "used_by_scenarios": []
+    }
+  ]
+}

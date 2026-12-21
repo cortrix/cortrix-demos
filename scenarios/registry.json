@@ -12,6 +12,16 @@
       "accepted_pointer": "order-api-field-migration/evidence/accepted-run.json",
       "status": "accepted",
       "synthetic_data": true
+    },
+    {
+      "id": "cortrix-universe-legal-zh",
+      "display_name": "Cortrix Universe: Legal (zh-CN)",
+      "kind": "capability_matrix",
+      "scenario_contract": "cortrix-universe-legal-zh/scenario.json",
+      "validation_contract": "cortrix-universe-legal-zh/expected/validation.json",
+      "human_guide": "cortrix-universe-legal-zh/README.md",
+      "status": "candidate",
+      "latest_candidate": null
     }
   ]
 }
