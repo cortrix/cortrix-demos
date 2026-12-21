@@ -6,6 +6,7 @@ from typing import Any
 from .catalog import default_scenario_id
 from .errors import DemoContractError
 from .io import read_json, sha256_file
+from .safety import scenario_data_language
 
 
 def resolve_scenario_id(repo_root: Path, scenario_id: str | None = None) -> str:
@@ -172,6 +173,10 @@ def validate_scenario(repo_root: Path, scenario_id: str | None = None) -> list[s
     locales = scenario.get("locales")
     if not isinstance(locales, dict) or not isinstance(locales.get("default"), str) or locales.get("default") not in locales.get("available", []):
         failures.append("Scenario locale bundle must include its default locale")
+    try:
+        scenario_data_language(scenario)
+    except DemoContractError as exc:
+        failures.append(str(exc))
     profile = read_json(scenario_root(repo_root, resolved_id) / "profiles" / "full-stack.json")
     profile_rules = validation.get("full_stack_profile")
     if not isinstance(profile_rules, dict):
