@@ -37,6 +37,18 @@ The two human entry guides must use the same numbered heading outline so readers
 
 The root `agent.json` remains the repository bootstrap and should not be duplicated per scenario. A new scenario becomes Agent-discoverable through `scenarios/registry.json`; its scenario contract, validation contract, technology profile, adapter support, human guides, and accepted pointer must all resolve from that registry entry. The validation contract owns scenario-specific version, construction disclosure, fixture count, assertion keys, runtime paths, run ID format, and acceptance method. Do not add those values to shared runner constants.
 
+## Scenarios with Chinese data
+
+A scenario may use Chinese as its data language when its audience reads Chinese. Add `"data_language": "zh-CN"` to `scenario.json`; omit the field, or use `en`, for English data.
+
+1. Create the scenario as usual, with its own ID, registry entry, runs, and acceptance.
+2. Put Chinese text only in `fixtures/` (documents and question files) and `expected/` (expected answers and gold annotations). Keep JSON keys in English.
+3. Keep the scenario `README.md`, `docs/`, `web/`, `profiles/`, scenario metadata, code, tests, and CLI output in American English. Describe what the Chinese documents contain in English.
+4. Record the provenance of every document. Real public documents need their source and license terms; invented company documents must be marked synthetic.
+5. Run `make validate`. The public-safety scan fails if Chinese text appears outside the allowed paths.
+
+Do not translate an existing English scenario in place. Changing the semantic input creates a new scenario that needs its own run and acceptance. See [Localization](localization.md) and [Public-safety contract](public-safety.md).
+
 ## Acceptance
 
 1. Run discovery, catalog, fixture, schema, and public-safety validation with zero external calls.

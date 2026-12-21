@@ -20,7 +20,7 @@ Do not run `preflight`, `run-full-stack`, `stage-accepted`, `record-screenshot`,
 ## Public Surface
 
 - Treat every tracked file and every GitHub interaction as public material.
-- Use American English for code, comments, tests, CLI output, fixtures, documentation, and user-visible text.
+- Use American English for code, comments, tests, CLI output, documentation, and user-visible text. English is the working language of the repository. Chinese is allowed only in the fixtures, questions, and expected answers of a scenario that declares `"data_language": "zh-CN"` in `scenario.json`; see `docs/public-safety.md`. Fixtures of other scenarios stay English.
 - Do not add private workspace links, local absolute paths, internal reviews, raw private logs, runtime caches, or credentials.
 - Do not copy files or Git history from legacy demo repositories. New material must have recorded provenance.
 - For any pull request, issue, discussion, review, comment, status change, or other public action in a public repository under `github.com/cortrix`, use only content, facts, evidence, links, and reasons that are publicly visible in the target repository and independently verifiable from that repository alone.
@@ -46,7 +46,7 @@ Do not run `preflight`, `run-full-stack`, `stage-accepted`, `record-screenshot`,
 
 - All repository-owned code, documentation, fixtures, schemas, and visual assets are Apache-2.0. Preserve `LICENSE`, `NOTICE`, provenance, and trademark boundaries.
 - Do not add GitHub Actions workflows, Pages configuration, releases, forks, or remote localization branches without a separate human gate.
-- Local `zh-CN` work is presentation-only unless a separate run is approved. It must not alter fixtures, queries, prompts, raw evidence, scores, source IDs, traces, or checksums.
+- Presentation-only `zh-CN` localization of an existing scenario is local work unless a separate run is approved. It must not alter fixtures, queries, prompts, raw evidence, scores, source IDs, traces, or checksums.
 - Remote repository creation and every push require the explicit authorization defined by the active work package.
 
 ## Verification
@@ -54,4 +54,4 @@ Do not run `preflight`, `run-full-stack`, `stage-accepted`, `record-screenshot`,
 - Run `make validate` before committing.
 - Verify that `agent.json`, `scenarios/registry.json`, and each scenario's technology profile remain mutually discoverable.
 - Run the public-safety scan against the full tracked tree and staged diff.
-- Keep `main` as the canonical English branch.
+- Keep English as the working language of `main`; Chinese appears only as scenario data language.
