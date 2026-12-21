@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .catalog import default_scenario_id
+from .catalog import default_scenario_id, scenario_kind
 from .errors import DemoContractError
 from .io import read_json, sha256_file
 from .safety import scenario_data_language
@@ -158,6 +158,14 @@ def _validate_hash(fixtures_root: Path, item: dict[str, Any], label: str) -> lis
 
 def validate_scenario(repo_root: Path, scenario_id: str | None = None) -> list[str]:
     resolved_id = resolve_scenario_id(repo_root, scenario_id)
+    try:
+        kind = scenario_kind(repo_root, resolved_id)
+    except DemoContractError:
+        kind = "comparison"
+    if kind == "capability_matrix":
+        from .matrix import validate_matrix_scenario
+
+        return validate_matrix_scenario(repo_root, resolved_id)
     failures: list[str] = []
     try:
         scenario = load_scenario(repo_root, resolved_id)

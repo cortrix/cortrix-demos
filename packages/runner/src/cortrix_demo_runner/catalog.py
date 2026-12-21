@@ -151,8 +151,18 @@ def load_agent_manifest(root: Path) -> dict[str, Any]:
     return manifest
 
 
+def scenario_kind(root: Path, scenario_id: str) -> str:
+    from .matrix import entry_kind
+
+    return entry_kind(scenario_entry(root, scenario_id))
+
+
 def describe_scenario(root: Path, scenario_id: str) -> dict[str, Any]:
     entry = scenario_entry(root, scenario_id)
+    from .matrix import KIND_MATRIX, describe_matrix_scenario, entry_kind
+
+    if entry_kind(entry) == KIND_MATRIX:
+        return describe_matrix_scenario(root, entry)
     scenario_path = _require_relative_file(root / "scenarios", entry.get("scenario_contract"), "Scenario contract")
     validation_path = _require_relative_file(root / "scenarios", entry.get("validation_contract"), "Scenario validation contract")
     technology_path = _require_relative_file(root / "scenarios", entry.get("technology_profile"), "Technology profile")
@@ -205,6 +215,13 @@ def describe_scenario(root: Path, scenario_id: str) -> dict[str, Any]:
 
 
 def require_runnable_scenario(root: Path, scenario_id: str, compatibility_profile: str) -> dict[str, Any]:
+    if scenario_kind(root, scenario_id) != "comparison":
+        raise DemoContractError(
+            "Scenario is a capability matrix and cannot run as a comparison",
+            code="CX_DEMO_SCENARIO_KIND_MISMATCH",
+            category="permanent",
+            structured_data={"scenario_id": scenario_id, "next_action": "Use ./democtl run-matrix for capability_matrix scenarios."},
+        )
     description = describe_scenario(root, scenario_id)
     technology = description["technology_profile"]
     profiles = technology.get("compatibility_profiles")

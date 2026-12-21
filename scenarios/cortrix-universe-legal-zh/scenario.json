@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "cortrix-universe-legal-zh",
+  "display_name": "Cortrix Universe: Legal (zh-CN)",
+  "title": "Cortrix Universe, Legal: Two Versions of a Labor Law and a Fictional Company's Contract Template",
+  "kind": "capability_matrix",
+  "scenario_version": "0.1.0",
+  "data_language": "zh-CN",
+  "data_provenance": "mixed",
+  "construction_note": "Mixed data: two official texts of the PRC Labor Contract Law (as enacted in 2007 and as amended in 2012) and four synthetic documents of fictional Cortrix Universe companies with differences designed in advance.",
+  "requires": {
+    "cortrix_source_revision": "6c6e39b10cc3657bfb478bf4e93d1689febe00f6"
+  },
+  "fixtures": {
+    "manifest": "fixtures/manifest.json"
+  },
+  "cases": "fixtures/cases.json",
+  "gold": "expected/gold.json",
+  "validation_contract": "expected/validation.json",
+  "capabilities": [
+    "metadata_filter",
+    "parent_child_chunking",
+    "rerank",
+    "llm_enrichment",
+    "cross_namespace_query",
+    "operation_log"
+  ],
+  "locales": {
+    "default": "en-US",
+    "available": [
+      "en-US"
+    ]
+  },
+  "evidence_schema": 1
+}

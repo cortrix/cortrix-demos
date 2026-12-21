@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scenario_id": "cortrix-universe-legal-zh",
+  "scenario_identity": {
+    "scenario_version": "0.1.0",
+    "data_language": "zh-CN",
+    "data_provenance": "mixed",
+    "construction_note": "Mixed data: two official texts of the PRC Labor Contract Law (as enacted in 2007 and as amended in 2012) and four synthetic documents of fictional Cortrix Universe companies with differences designed in advance."
+  },
+  "fixture_contract": {
+    "document_count": 6
+  },
+  "case_contract": {
+    "case_ids": [
+      "metadata-tag-filter",
+      "parent-child-article",
+      "rerank-applicable-article",
+      "llm-extraction-at-ingest",
+      "cross-namespace-query",
+      "template-change-log"
+    ],
+    "dropped_case_ids": [
+      "llm-extraction-at-ingest",
+      "template-change-log"
+    ]
+  },
+  "evidence_contract": {
+    "run_id_pattern": "^cortrix-universe-legal-zh-[0-9]{8}T[0-9]{6}Z$",
+    "acceptance_method": "independent_clean_run"
+  }
+}

@@ -78,3 +78,5 @@ Read [Repository architecture](architecture.md), [Technology profiles](technolog
 ## Review boundary
 
 An Agent can discover, validate, run, inspect, verify, and clean up. Independent Clean Run acceptance remains a separate review gate; remote publication remains human-governed. The Web viewer renders the same accepted evidence contract for human readers.
+
+Scenarios registered with `"kind": "capability_matrix"` have no accepted comparison run. `./democtl describe` shows their capabilities, cases, and latest candidate; `./democtl run-matrix --dry-run` prints the plan without network calls. See "Capability matrix scenarios" in [Authoring a demo](authoring-a-demo.md).
