@@ -25,23 +25,22 @@ Provenance is recorded per document in [`fixtures/manifest.json`](fixtures/manif
 | `parent-child-article` | Parent-child chunking | When a company lays off staff, whom must it retain first? | The top child chunk holds paragraphs 2 and 3 of Article 41; its `parent_content` holds the whole article, including paragraph 1 (when layoffs are allowed). | pass |
 | `rerank-applicable-article` | Reranking | An employee on probation wants to resign. How many days of notice are needed? | Eight articles mention probation. Without reranking, the passage on probation pay and dismissal ranks first and the answer (Article 37, three days) ranks second; with reranking, Article 37 ranks first. | pass |
 | `llm-extraction-at-ingest` | Model extraction at ingest | Who are the parties, what is the fee, and what is the term of the retainer agreement? | Parties, CNY 48,000, 2026-01-01 to 2026-12-31. | dropped |
-| `cross-namespace-query` | Cross-namespace query | How long may probation last, and what does the CTX-SHOP template say? | One query over both namespaces returns Article 19 of the law and clause 2 of template version 2, each labeled with its namespace. | pass |
-| `template-change-log` | Operation log | Does replacing the template leave a record? | Two uploads of `labor-contract-template.md` in the operation log. | dropped |
+| `cross-namespace-query` | Cross-namespace query | How long may probation last, and what does the CTX-SHOP template say? | One query over both namespaces, with reranking on, returns Article 19 of the law first and clause 2 of template version 2 third, each labeled with its namespace. | pass |
+| `template-change-log` | Operation log | Does replacing the template leave a record? | Two uploads of `labor-contract-template.md` in the operation log: `upload pending` for version 1 and `upload updating` for version 2, which replaces it. | pass |
 
 Questions, anchors, and expected answers in Chinese are in [`fixtures/cases.json`](fixtures/cases.json) and [`expected/gold.json`](expected/gold.json).
 
-### Why two cases are dropped
+### Why one case is dropped
 
 - `llm-extraction-at-ingest`: with `enricher_llm` configured, ingestion extracted the parties, the amounts, and the dates of the retainer agreement as generic `ORG`, `MONEY`, and `DATE` entities and stored them. No REST endpoint returns the stored entities, so an Agent cannot read the extraction through the API, SDK, or MCP. Query results only show `score_signals.enriched_score`.
-- `template-change-log`: the replacement itself works (the second upload returns `status: updating` and `superseded_doc_id`, and later queries only return version 2). But multipart uploads wrote no operation-log entry, and namespace creation was logged under `user_id: anonymous`, which `GET /api/v1/operations` does not return to the default caller when authentication is off.
 
-The cases stay in the contract with their reasons so they can be revived when Cortrix changes.
+The case stays in the contract with its reason so it can be revived when Cortrix changes. `template-change-log` was dropped in scenario version 0.1.0 because uploads wrote no operation-log entry; it passes from Cortrix main `e4c5c6a` on.
 
 ## What the request bodies set, and why
 
 - `granularity: "chunk"`. The default, `auto`, fuses passage and document retrieval so that each document appears once. A statute is one document, so the default returns a single passage per law. Passage questions need `chunk`.
 - `filter.tags` instead of a date. `filter.date_range` compares the upload date of a document, not a date in its metadata, so "the version in force on a date" is expressed as tags (`in-force`, `superseded`). The effective dates are still stored in `upload_metadata`.
-- `rerank: false` in the cross-namespace case. Each namespace in a cross-namespace query has a fixed 5-second budget. On the shared CPU host used for the candidate run, reranking the statutes namespace took longer, and it was reported in `namespaces_failed` with `CX_ERR_NS_TIMEOUT`. With reranking off, both namespaces answered in under a second.
+- Reranking is on in the cross-namespace case, so the server needs a longer per-namespace budget than the default. Each namespace in a cross-namespace query gets `scatter.ns_query_timeout_ms` (default 5000). On the shared CPU host used for the candidate run, reranking the statutes namespace took a little over 5 seconds, so at the default it was reported in `namespaces_failed` with `CX_ERR_NS_TIMEOUT`. The candidate run sets it to 20000 (see below).
 - `crag: false`, so the result lists are not trimmed and ranks can be compared.
 
 ## Run it
@@ -54,7 +53,14 @@ Validation needs no network:
 ./democtl run-matrix --scenario cortrix-universe-legal-zh --base-url http://127.0.0.1:8420 --dry-run
 ```
 
-A live run needs a fresh Cortrix server built from the source revision in [`scenario.json`](scenario.json), with the bundled embedding and reranker models, authentication off on a loopback address, and every LLM role left empty. The live run then makes no external model call:
+A live run needs a fresh Cortrix server built from the source revision in [`scenario.json`](scenario.json), with the bundled embedding and reranker models, authentication off on a loopback address, and every LLM role left empty. Add this to the server configuration for the cross-namespace case; the server logs the value it applies at startup (`Cross-namespace query limits: ...`):
+
+```yaml
+scatter:
+  ns_query_timeout_ms: 20000
+```
+
+The live run then makes no external model call:
 
 ```bash
 ./democtl run-matrix --scenario cortrix-universe-legal-zh --base-url http://127.0.0.1:8420

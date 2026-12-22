@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scenario_id": "cortrix-universe-legal-zh",
   "scenario_identity": {
-    "scenario_version": "0.1.0",
+    "scenario_version": "0.2.0",
     "data_language": "zh-CN",
     "data_provenance": "mixed",
     "construction_note": "Mixed data: two official texts of the PRC Labor Contract Law (as enacted in 2007 and as amended in 2012) and four synthetic documents of fictional Cortrix Universe companies with differences designed in advance."
@@ -20,8 +20,7 @@
       "template-change-log"
     ],
     "dropped_case_ids": [
-      "llm-extraction-at-ingest",
-      "template-change-log"
+      "llm-extraction-at-ingest"
     ]
   },
   "evidence_contract": {

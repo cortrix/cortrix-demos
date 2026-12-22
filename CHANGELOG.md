@@ -4,6 +4,7 @@ All notable changes to this repository will be documented here after the first a
 
 ## Unreleased
 
+- Revived the operation-log case of `cortrix-universe-legal-zh` and turned reranking on in its cross-namespace case (scenario version 0.2.0, pinned to Cortrix main `e4c5c6a`); the cross-namespace case needs `scatter.ns_query_timeout_ms: 20000` in the server configuration.
 - Added the `capability_matrix` scenario kind: fixture documents loaded into Cortrix namespaces, one capability per case through the REST API, deterministic anchor assertions, `run-matrix` and `stage-matrix-candidate` commands, and ASCII-only evidence.
 - Added the Cortrix Universe, a fixed set of five fictional companies shared by demos, and its first scenario, `cortrix-universe-legal-zh` (Chinese data, candidate status).
 - Added the private bootstrap for the `order-api-field-migration` scenario.
