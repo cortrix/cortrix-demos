@@ -195,7 +195,7 @@
                 "template"
               ]
             },
-            "rerank": false,
+            "rerank": true,
             "granularity": "chunk",
             "crag": false
           }

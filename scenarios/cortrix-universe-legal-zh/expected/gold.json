@@ -152,10 +152,22 @@
     },
     "template-change-log": {
       "expected_answer": "操作日志里有两次上传 labor-contract-template.md：第一次是新文件，第二次是替换旧版本。",
-      "assertions": [],
-      "dropped": {
-        "reason": "Dropped on Cortrix main 6c6e39b. Multipart uploads, including the replacement of the template under the same filename, wrote no operation-log entry; namespace creation was logged under user_id anonymous, which GET /api/v1/operations does not return to the default caller when authentication is off."
-      }
+      "assertions": [
+        {
+          "type": "operations_match",
+          "step": "operations-upload",
+          "action": "upload",
+          "summary_contains": "upload pending: labor-contract-template.md",
+          "min_count": 1
+        },
+        {
+          "type": "operations_match",
+          "step": "operations-upload",
+          "action": "upload",
+          "summary_contains": "upload updating: labor-contract-template.md",
+          "min_count": 1
+        }
+      ]
     }
   }
 }

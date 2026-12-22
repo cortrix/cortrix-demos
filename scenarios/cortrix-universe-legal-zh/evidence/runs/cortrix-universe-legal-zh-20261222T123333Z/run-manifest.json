@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "run_id": "cortrix-universe-legal-zh-20261222T123333Z",
+  "scenario_id": "cortrix-universe-legal-zh",
+  "scenario_version": "0.2.0",
+  "demo_commit": "2d5335963f17c568f3487d04737318ffa03e07b2",
+  "required_cortrix_source_revision": "e4c5c6acaeea448e742f54f0be5d165637326699",
+  "server_version": {
+    "version": "1.0.0-rc.2"
+  },
+  "base_url": "http://<redacted-host>",
+  "started_at": "2026-12-22T12:33:33Z",
+  "finished_at": "2026-12-22T12:34:54Z",
+  "case_filter": null,
+  "counts": {
+    "passed": 5,
+    "failed": 0,
+    "dropped": 1
+  },
+  "assertion_counts": {
+    "passed": 13,
+    "failed": 0
+  },
+  "status": "candidate"
+}
